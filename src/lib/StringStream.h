@@ -2,6 +2,8 @@
 
 #include "String.h"
 
+#include <limits.h>
+#include <stdint.h>
 #include <string_view>
 
 namespace bmin {
@@ -21,7 +23,9 @@ public:
   StringStream& operator<<(char value);
   StringStream& operator<<(int value);
   StringStream& operator<<(unsigned int value);
+#if SIZE_MAX > UINT_MAX
   StringStream& operator<<(size_t value);
+#endif
   StringStream& operator<<(float value);
   StringStream& operator<<(double value);
   StringStream& operator<<(bool value);
