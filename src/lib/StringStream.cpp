@@ -39,6 +39,7 @@ StringStream& StringStream::operator<<(unsigned int value) {
   return *this;
 }
 
+#if SIZE_MAX > UINT_MAX
 StringStream& StringStream::operator<<(size_t value) {
   if (value == 0) {
     _buf.append("0");
@@ -61,6 +62,7 @@ StringStream& StringStream::operator<<(size_t value) {
   _buf.append(digits, i);
   return *this;
 }
+#endif
 
 StringStream& StringStream::operator<<(float value) {
   char digits[64];
